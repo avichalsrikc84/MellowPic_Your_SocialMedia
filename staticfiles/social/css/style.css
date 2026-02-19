@@ -1,0 +1,317 @@
+/* =========================================================
+   InstaLite — Eternal Olive + Beige Premium UI
+   Author: You 😄
+   Works with Bootstrap 5
+========================================================= */
+
+/* ---------- THEME TOKENS ---------- */
+:root {
+  /* Background */
+  --bg-cream: #fbf4e6;
+  --bg-beige: #f2e7d3;
+  --bg-beige-2: #efe1c6;
+
+  /* Olive palette */
+  --olive: #556b2f;
+  --olive-dark: #3f4f23;
+  --olive-deep: #2f3a18;
+  --olive-soft: rgba(85, 107, 47, 0.12);
+  --olive-soft-2: rgba(85, 107, 47, 0.18);
+
+  /* Text */
+  --text: #1f2937;
+  --muted: rgba(0, 0, 0, 0.55);
+
+  /* Cards */
+  --card: rgba(255, 255, 255, 0.70);
+  --card-strong: rgba(255, 255, 255, 0.88);
+  --border: rgba(0, 0, 0, 0.08);
+
+  /* Shadows */
+  --shadow-sm: 0 10px 25px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 18px 60px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 30px 90px rgba(0, 0, 0, 0.10);
+
+  /* Radius */
+  --r-sm: 14px;
+  --r-md: 18px;
+  --r-lg: 24px;
+
+  /* Animations */
+  --ease: cubic-bezier(.2,.9,.2,1);
+}
+
+/* ---------- BASE ---------- */
+html, body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(85, 107, 47, 0.08), transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(85, 107, 47, 0.06), transparent 45%),
+    linear-gradient(180deg, var(--bg-cream), var(--bg-beige));
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove harsh default */
+a {
+  text-decoration: none !important;
+}
+
+/* ---------- CONTAINER ---------- */
+.container {
+  max-width: 980px;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  background: rgba(63, 79, 35, 0.92); /* dark olive */
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  padding-top: 14px;
+  padding-bottom: 14px;
+  box-shadow: 0 14px 60px rgba(0, 0, 0, 0.18);
+}
+
+.navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: 950;
+  font-size: 20px;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .navbar-brand::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #c9d39a;
+  box-shadow: 0 0 0 7px rgba(201, 211, 154, 0.15);
+}
+
+/* Navbar buttons */
+.navbar a.btn {
+  border-radius: 999px !important;
+  padding: 7px 14px;
+  font-weight: 750;
+}
+
+/* Outline light buttons (navbar) */
+.btn-outline-light {
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #fff !important;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* ---------- BUTTONS (GLOBAL) ---------- */
+.btn {
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:active {
+  transform: translateY(0px);
+}
+
+/* Olive primary button */
+.btn-success {
+  background: linear-gradient(180deg, var(--olive), var(--olive-dark)) !important;
+  border: none !important;
+}
+
+.btn-success:hover {
+  background: linear-gradient(180deg, var(--olive-dark), var(--olive-deep)) !important;
+}
+
+/* Dark button */
+.btn-dark {
+  background: #111827 !important;
+  border: none !important;
+}
+
+/* Soft outline dark */
+.btn-outline-dark {
+  border-radius: 999px !important;
+  border: 1px solid rgba(0,0,0,0.18) !important;
+}
+
+.btn-outline-dark:hover {
+  background: rgba(0,0,0,0.06) !important;
+}
+
+/* ---------- HEADINGS ---------- */
+h1, h2, h3, h4, h5 {
+  font-weight: 950;
+  letter-spacing: -0.6px;
+}
+
+h2 {
+  font-size: 42px;
+}
+
+h3 {
+  font-size: 30px;
+}
+
+/* ---------- CARDS ---------- */
+.card {
+  border-radius: var(--r-lg) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--card) !important;
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.card-header {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border-bottom: 1px solid var(--border) !important;
+  font-weight: 900;
+  padding: 14px 16px;
+}
+
+.card-body {
+  padding: 16px;
+}
+
+/* ---------- FEED POSTS LOOK PREMIUM ---------- */
+.card.shadow-sm {
+  box-shadow: var(--shadow-md) !important;
+}
+
+.card .card-img-top {
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.card .card-img-top {
+  transition: transform 0.5s var(--ease);
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.01);
+}
+
+/* ---------- FORMS ---------- */
+.form-control {
+  border-radius: 16px !important;
+  border: 1px solid rgba(0,0,0,0.10) !important;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.92) !important;
+}
+
+.form-control::placeholder {
+  color: rgba(0,0,0,0.35);
+}
+
+.form-control:focus {
+  border-color: rgba(85, 107, 47, 0.55) !important;
+  box-shadow: 0 0 0 7px rgba(85, 107, 47, 0.13) !important;
+}
+
+/* ---------- ALERTS ---------- */
+.alert {
+  border-radius: 18px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+/* ---------- TEXT ---------- */
+.text-muted {
+  color: rgba(0,0,0,0.55) !important;
+}
+
+/* ---------- BADGES (CHAT BUBBLES / UI) ---------- */
+.badge {
+  border-radius: 999px;
+  font-weight: 750;
+}
+
+/* ---------- PREMIUM SCROLLBAR ---------- */
+*::-webkit-scrollbar {
+  width: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.03);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(85, 107, 47, 0.25);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(85, 107, 47, 0.40);
+}
+
+/* ---------- TABLE / LIST GROUP (DISCOVER PAGE) ---------- */
+.list-group-item {
+  border-radius: 18px !important;
+  margin-bottom: 10px;
+  border: 1px solid rgba(0,0,0,0.08) !important;
+  background: rgba(255,255,255,0.75) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.06);
+}
+
+/* ---------- PROFILE PAGE (If you use cards) ---------- */
+.profile-card {
+  border-radius: 26px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-lg);
+  padding: 20px;
+}
+
+/* ---------- CHAT PAGE SUPPORT ---------- */
+/* (Your chat_room.html already has its own CSS, but these help) */
+
+.chat-card {
+  border-radius: 26px;
+}
+
+.chat-box {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(85, 107, 47, 0.06), transparent 40%),
+    linear-gradient(180deg, rgba(255, 248, 236, 0.75), rgba(255, 255, 255, 0.85));
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  .navbar a.btn {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}

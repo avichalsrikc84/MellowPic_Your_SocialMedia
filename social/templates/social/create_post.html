@@ -1,0 +1,85 @@
+{% extends "social/base.html" %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto px-4 py-10">
+
+  <!-- HEADER -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-black text-white">
+      ✨ Create a Post
+    </h1>
+    <p class="text-white/70 mt-2">
+      Share a photo or video with your vibe.
+    </p>
+  </div>
+
+  <!-- CARD -->
+  <div class="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl shadow-xl p-8">
+
+    <form method="post" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <!-- IMAGE -->
+      <div>
+        <label class="block text-white font-bold mb-2">
+          Upload Image (optional)
+        </label>
+
+        <input type="file" name="image"
+          class="block w-full text-white text-sm
+                 file:mr-4 file:py-2 file:px-4
+                 file:rounded-full file:border-0
+                 file:bg-white/10 file:text-white
+                 hover:file:bg-white/20 transition
+                 bg-black/30 rounded-2xl p-3 border border-white/10" />
+      </div>
+
+      <!-- VIDEO -->
+      <div>
+        <label class="block text-white font-bold mb-2">
+          Upload Video (optional)
+        </label>
+
+        <input type="file" name="video"
+          class="block w-full text-white text-sm
+                 file:mr-4 file:py-2 file:px-4
+                 file:rounded-full file:border-0
+                 file:bg-white/10 file:text-white
+                 hover:file:bg-white/20 transition
+                 bg-black/30 rounded-2xl p-3 border border-white/10" />
+
+        <p class="text-white/50 text-sm mt-2">
+          Supports mp4 format.
+        </p>
+      </div>
+
+      <!-- CAPTION -->
+      <div>
+        <label class="block text-white font-bold mb-2">
+          Caption
+        </label>
+
+        <textarea name="caption" rows="3"
+          placeholder="Write a caption... 😍🔥✨"
+          class="w-full rounded-2xl bg-black/30 border border-white/10
+                 text-white placeholder-white/40 p-4 focus:outline-none
+                 focus:ring-2 focus:ring-lime-400/50 transition"></textarea>
+      </div>
+
+      <!-- BUTTON -->
+      <div class="flex justify-end">
+        <button type="submit"
+          class="px-6 py-3 rounded-full font-black text-sm
+                 bg-gradient-to-br from-lime-400 to-emerald-700
+                 text-black hover:opacity-95 transition shadow-lg">
+          🚀 Post
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}

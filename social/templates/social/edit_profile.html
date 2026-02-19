@@ -1,0 +1,112 @@
+{% extends "social/base.html" %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto px-3 sm:px-6 py-6">
+
+  <!-- PAGE TITLE -->
+  <div class="mb-6">
+    <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-gray-900 dark:text-white">
+      Edit Profile
+    </h1>
+    <p class="mt-2 text-sm font-semibold text-gray-500 dark:text-gray-400">
+      Update your profile details on <b>Mellowpic</b>.
+    </p>
+  </div>
+
+  <!-- CARD -->
+  <div class="rounded-[30px] p-6 sm:p-8
+              bg-white/70 dark:bg-white/5 backdrop-blur-xl
+              border border-black/5 dark:border-white/10
+              shadow-[0_20px_70px_rgba(0,0,0,0.08)]">
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <!-- PROFILE PIC PREVIEW -->
+      <div class="flex flex-col sm:flex-row gap-6 items-center">
+
+        <div class="flex-shrink-0">
+          {% if user.profile.profile_pic %}
+            <img src="{{ user.profile.profile_pic.url }}"
+                 class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover
+                        border-4 border-black/10 dark:border-white/10 shadow-xl"
+                 alt="profile">
+          {% else %}
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full grid place-items-center
+                        text-5xl font-black text-white
+                        bg-gradient-to-br from-[#2f3a2d] to-[#a3b18a]
+                        border-4 border-black/10 dark:border-white/10 shadow-xl">
+              {{ user.username|slice:":1"|upper }}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="flex-1 w-full">
+          <label class="block text-sm font-black text-gray-800 dark:text-gray-200 mb-2">
+            Change Profile Picture
+          </label>
+
+          <!-- FILE INPUT -->
+          <input type="file" name="profile_pic"
+                 class="block w-full text-sm font-bold text-gray-700 dark:text-gray-200
+                        file:mr-4 file:py-2.5 file:px-4
+                        file:rounded-full file:border-0
+                        file:font-black
+                        file:bg-gradient-to-br file:from-lime-400 file:to-emerald-700
+                        file:text-black
+                        hover:file:opacity-90
+                        cursor-pointer
+                        bg-white/60 dark:bg-white/5
+                        border border-black/10 dark:border-white/10
+                        rounded-2xl px-4 py-3">
+        </div>
+
+      </div>
+
+      <!-- BIO -->
+      <div>
+        <label class="block text-sm font-black text-gray-800 dark:text-gray-200 mb-2">
+          Bio
+        </label>
+
+        <textarea name="bio"
+                  placeholder="Write something about yourself..."
+                  class="w-full min-h-[130px] rounded-2xl px-4 py-3
+                         bg-white/60 dark:bg-white/5
+                         border border-black/10 dark:border-white/10
+                         text-gray-900 dark:text-white
+                         placeholder:text-gray-400 dark:placeholder:text-gray-500
+                         font-semibold
+                         focus:outline-none focus:ring-4
+                         focus:ring-emerald-500/20
+                         transition">{{ user.profile.bio }}</textarea>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-end pt-2">
+
+        <a href="{% url 'profile' user.username %}"
+           class="px-6 py-3 rounded-full font-black text-sm
+                  bg-white/70 dark:bg-white/10
+                  border border-black/10 dark:border-white/10
+                  text-gray-900 dark:text-white
+                  hover:opacity-90 transition text-center">
+          Cancel
+        </a>
+
+        <button type="submit"
+                class="px-6 py-3 rounded-full font-black text-sm
+                       bg-gradient-to-br from-lime-400 to-emerald-700
+                       text-black hover:opacity-95 transition">
+          ✅ Save Changes
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}

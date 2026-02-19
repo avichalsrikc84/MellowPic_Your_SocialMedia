@@ -1,0 +1,215 @@
+{% extends "social/base.html" %}
+{% block content %}
+
+<div class="max-w-5xl mx-auto px-4 py-6">
+
+  <!-- PROFILE CARD -->
+  <div class="rounded-3xl border border-black/5 dark:border-white/10
+              bg-white/60 dark:bg-white/5 backdrop-blur-xl shadow-xl
+              p-6 sm:p-8">
+
+    <div class="flex flex-col sm:flex-row gap-8 sm:items-start">
+
+      <!-- PROFILE PIC -->
+      <div class="flex justify-center sm:justify-start">
+        {% if profile_obj.profile_pic %}
+          <img src="{{ profile_obj.profile_pic.url }}"
+               class="w-36 h-36 sm:w-40 sm:h-40 rounded-full object-cover
+                      ring-4 ring-black/10 dark:ring-white/10 shadow-2xl"
+               alt="profile">
+        {% else %}
+          <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full
+                      bg-gradient-to-br from-lime-400 to-emerald-800
+                      flex items-center justify-center text-white font-black
+                      text-5xl shadow-2xl ring-4 ring-black/10 dark:ring-white/10">
+            {{ profile_user.username|slice:":1"|upper }}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- PROFILE INFO -->
+      <div class="flex-1 min-w-0">
+
+        <!-- TOP ROW -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+          <div class="min-w-0">
+            <h1 class="text-3xl sm:text-4xl font-black tracking-tight
+                       text-slate-900 dark:text-white truncate">
+              {{ profile_user.username }}
+            </h1>
+
+            <p class="text-sm font-semibold text-slate-600 dark:text-white/60 mt-1">
+              ✨ Mellowpic Profile
+            </p>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="flex flex-wrap gap-3">
+
+            {% if profile_user == user %}
+              <a href="{% url 'edit_profile' %}"
+                 class="px-5 py-2.5 rounded-full font-black text-sm
+                        bg-white/70 dark:bg-white/10
+                        border border-black/10 dark:border-white/10
+                        hover:bg-white/90 dark:hover:bg-white/15 transition">
+                ✏️ Edit Profile
+              </a>
+            {% else %}
+
+              <!-- FOLLOW / UNFOLLOW -->
+              {% if is_following %}
+                <a href="{% url 'unfollow' profile_user.username %}"
+                   class="px-5 py-2.5 rounded-full font-black text-sm
+                          bg-red-600 text-white hover:opacity-90 transition">
+                  Unfollow
+                </a>
+              {% else %}
+                <a href="{% url 'follow' profile_user.username %}"
+                   class="px-5 py-2.5 rounded-full font-black text-sm
+                          bg-gradient-to-br from-lime-400 to-emerald-700
+                          text-black hover:opacity-95 transition">
+                  Follow
+                </a>
+              {% endif %}
+
+              <!-- MESSAGE -->
+              <a href="{% url 'chat_room' profile_user.username %}"
+                 class="px-5 py-2.5 rounded-full font-black text-sm
+                        bg-white/70 dark:bg-white/10
+                        border border-black/10 dark:border-white/10
+                        hover:bg-white/90 dark:hover:bg-white/15 transition">
+                💬 Message
+              </a>
+
+            {% endif %}
+          </div>
+
+        </div>
+
+        <!-- STATS -->
+        <div class="flex flex-wrap gap-4 mt-6">
+
+          <div class="min-w-[120px] text-center px-4 py-3 rounded-2xl
+                      bg-white/60 dark:bg-white/5 border border-black/5 dark:border-white/10
+                      shadow-lg">
+            <span class="block text-lg font-black text-slate-900 dark:text-white">
+              {{ posts.count }}
+            </span>
+            <span class="block text-sm font-semibold text-slate-600 dark:text-white/60">
+              Posts
+            </span>
+          </div>
+
+          <div class="min-w-[120px] text-center px-4 py-3 rounded-2xl
+                      bg-white/60 dark:bg-white/5 border border-black/5 dark:border-white/10
+                      shadow-lg">
+            <span class="block text-lg font-black text-slate-900 dark:text-white">
+              {{ followers_count }}
+            </span>
+            <span class="block text-sm font-semibold text-slate-600 dark:text-white/60">
+              Followers
+            </span>
+          </div>
+
+          <div class="min-w-[120px] text-center px-4 py-3 rounded-2xl
+                      bg-white/60 dark:bg-white/5 border border-black/5 dark:border-white/10
+                      shadow-lg">
+            <span class="block text-lg font-black text-slate-900 dark:text-white">
+              {{ following_count }}
+            </span>
+            <span class="block text-sm font-semibold text-slate-600 dark:text-white/60">
+              Following
+            </span>
+          </div>
+
+        </div>
+
+        <!-- BIO -->
+        <div class="mt-6 rounded-2xl p-4 sm:p-5
+                    bg-white/60 dark:bg-white/5
+                    border border-black/5 dark:border-white/10 shadow-lg">
+
+          {% if profile_obj.bio %}
+            <p class="text-sm sm:text-base font-semibold text-slate-800 dark:text-white/80 leading-relaxed">
+              {{ profile_obj.bio }}
+            </p>
+          {% else %}
+            <p class="text-sm font-semibold text-slate-500 dark:text-white/50">
+              No bio yet.
+            </p>
+          {% endif %}
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- POSTS TITLE -->
+  <div class="mt-8 px-1">
+    <h2 class="text-lg font-black text-slate-900 dark:text-white tracking-tight">
+      Posts
+    </h2>
+    <p class="text-sm font-semibold text-slate-600 dark:text-white/60 mt-1">
+      Tap any post to open it
+    </p>
+  </div>
+
+  <!-- POSTS GRID -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-4 pb-10">
+
+    {% for post in posts %}
+      <a href="{% url 'post_detail' post.id %}"
+         class="group relative rounded-2xl overflow-hidden aspect-square
+                bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10
+                shadow-xl hover:shadow-2xl transition">
+
+        <!-- IMAGE -->
+        {% if post.image %}
+          <img src="{{ post.image.url }}"
+               class="w-full h-full object-cover group-hover:scale-[1.05] transition duration-300"
+               alt="post">
+        {% endif %}
+
+        <!-- VIDEO PREVIEW -->
+        {% if post.video %}
+          <video class="w-full h-full object-cover group-hover:scale-[1.05] transition duration-300"
+                 muted>
+            <source src="{{ post.video.url }}" type="video/mp4">
+          </video>
+
+          <div class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-black
+                      bg-black/60 text-white backdrop-blur">
+            🎥 Video
+          </div>
+        {% endif %}
+
+        <!-- OVERLAY -->
+        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition
+                    bg-black/55 flex items-center justify-center gap-6">
+
+          <div class="text-white font-black text-sm flex items-center gap-2">
+            ❤️ {{ post.likes.count }}
+          </div>
+
+          <div class="text-white font-black text-sm flex items-center gap-2">
+            💬 {{ post.comments.count }}
+          </div>
+
+        </div>
+
+      </a>
+    {% empty %}
+      <div class="col-span-2 sm:col-span-3 text-center py-12">
+        <p class="text-slate-600 dark:text-white/60 font-bold">
+          No posts yet.
+        </p>
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% endblock %}

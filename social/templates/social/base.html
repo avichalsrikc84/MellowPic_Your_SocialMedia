@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Mellowpic</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional: Tailwind config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          boxShadow: {
+            premium: "0 20px 60px rgba(0,0,0,0.10)",
+            soft: "0 14px 40px rgba(0,0,0,0.08)"
+          },
+          borderRadius: {
+            xl2: "22px"
+          }
+        }
+      }
+    }
+  </script>
+
+</head>
+
+<body class="min-h-screen bg-gradient-to-b from-[#efe4d2] to-[#f6f0e6]
+             text-gray-900 transition duration-300
+             dark:from-[#0b1220] dark:to-[#05070d] dark:text-white">
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-50">
+    <div class="backdrop-blur-xl bg-[#2f3a2d]/90 dark:bg-black/70
+                border-b border-white/10">
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <div class="flex items-center justify-between py-3">
+
+          <!-- BRAND -->
+          <a href="{% url 'feed' %}"
+             class="flex items-center gap-3 font-black tracking-tight text-white text-lg">
+            <span class="w-10 h-10 rounded-full grid place-items-center
+                         bg-gradient-to-br from-lime-400 to-emerald-700
+                         shadow-md">
+              🌿
+            </span>
+            Mellowpic
+          </a>
+
+          <!-- RIGHT SIDE -->
+          <div class="flex items-center gap-2 sm:gap-3">
+
+            <!-- LINKS -->
+            <a href="{% url 'feed' %}"
+               class="hidden sm:inline-flex px-4 py-2 rounded-full font-extrabold text-sm
+                      text-white/90 hover:text-white hover:bg-white/10 transition">
+              Feed
+            </a>
+
+            <a href="{% url 'discover' %}"
+               class="hidden sm:inline-flex px-4 py-2 rounded-full font-extrabold text-sm
+                      text-white/90 hover:text-white hover:bg-white/10 transition">
+              Discover
+            </a>
+
+           <a href="{% url 'create_post' %}"
+   class="hidden sm:inline-flex px-4 py-2 rounded-full font-extrabold text-sm
+          text-white/90 hover:text-white hover:bg-white/10 transition">
+  Upload
+</a>
+
+
+            <!-- DARK MODE TOGGLE -->
+            <button onclick="toggleDarkMode()"
+                    class="px-4 py-2 rounded-full font-extrabold text-sm
+                           bg-white/10 text-white hover:bg-white/20 transition">
+              🌙
+            </button>
+
+            <!-- PROFILE -->
+            {% if user.is_authenticated %}
+              <a href="{% url 'profile' user.username %}"
+                 class="flex items-center gap-2 px-4 py-2 rounded-full
+                        bg-white/10 hover:bg-white/20 transition">
+
+                {% if user.profile.profile_pic %}
+                  <img src="{{ user.profile.profile_pic.url }}"
+                       class="w-8 h-8 rounded-full object-cover border border-white/15"
+                       alt="profile">
+                {% else %}
+                  <div class="w-8 h-8 rounded-full grid place-items-center
+                              font-black text-sm bg-white/20 text-white">
+                    {{ user.username|slice:":1"|upper }}
+                  </div>
+                {% endif %}
+
+                <span class="hidden sm:inline font-extrabold text-white text-sm">
+                  {{ user.username }}
+                </span>
+              </a>
+
+              <!-- LOGOUT -->
+              <a href="{% url 'logout' %}"
+                 class="hidden sm:inline-flex px-4 py-2 rounded-full font-extrabold text-sm
+                        bg-red-600 text-white hover:opacity-90 transition">
+                Logout
+              </a>
+
+            {% else %}
+              <a href="{% url 'login' %}"
+                 class="px-5 py-2 rounded-full font-extrabold text-sm
+                        bg-white text-black hover:opacity-90 transition">
+                Login
+              </a>
+            {% endif %}
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+    {% block content %}{% endblock %}
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="mt-10 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="rounded-3xl px-6 py-6
+                  bg-white/60 dark:bg-white/5 backdrop-blur-xl
+                  border border-black/5 dark:border-white/10
+                  shadow-soft text-center">
+
+        <p class="font-black text-gray-900 dark:text-white">
+          Mellowpic ✨
+        </p>
+        <p class="mt-1 text-sm font-semibold text-gray-500 dark:text-gray-400">
+          Premium social experience — not a clone 🌿
+        </p>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- DARK MODE SCRIPT -->
+  <script>
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("mellowpic_dark", document.documentElement.classList.contains("dark"));
+    }
+
+    // Load saved mode
+    (function () {
+      const saved = localStorage.getItem("mellowpic_dark");
+      if (saved === "true") {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+
+</body>
+</html>

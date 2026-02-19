@@ -1,0 +1,212 @@
+{% extends "social/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto px-3 sm:px-6 py-6">
+
+  <!-- HEADER -->
+  <div class="flex items-center justify-between gap-3 bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-xl rounded-3xl px-5 py-4">
+
+    <!-- LEFT -->
+    <div class="flex items-center gap-4">
+
+      <!-- Avatar -->
+      <a href="{% url 'profile' other_user.username %}" class="shrink-0">
+        {% if other_user.profile.profile_pic %}
+          <img src="{{ other_user.profile.profile_pic.url }}"
+               class="w-12 h-12 rounded-full object-cover border-2 border-black/10 dark:border-white/20 shadow-md"
+               alt="avatar">
+        {% else %}
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-700 to-lime-300 flex items-center justify-center font-black text-white text-lg shadow-md border-2 border-black/10 dark:border-white/20">
+            {{ other_user.username|slice:":1"|upper }}
+          </div>
+        {% endif %}
+      </a>
+
+      <!-- Name + status -->
+      <div class="flex flex-col leading-tight">
+        <div class="text-xl font-black tracking-tight text-gray-900 dark:text-white">
+          {{ other_user.username }}
+        </div>
+
+        <div class="flex items-center gap-2 text-sm font-semibold text-gray-500 dark:text-white/60 mt-1">
+          <span class="w-2 h-2 rounded-full bg-green-500"></span>
+          <span>Chat active</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <a href="{% url 'inbox' %}"
+       class="px-4 py-2 rounded-full font-extrabold bg-black text-white hover:opacity-90 transition">
+      ⬅ Back
+    </a>
+
+  </div>
+
+
+  <!-- CHAT BOX -->
+  <div id="chat-box"
+       class="mt-5 h-[540px] overflow-y-auto bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-2xl rounded-3xl p-5 space-y-3">
+
+    {% if messages %}
+      {% for msg in messages %}
+        {% if msg.sender == user %}
+          <!-- MY MSG -->
+          <div class="flex justify-end">
+            <div class="max-w-[70%]">
+              <div class="bg-gray-900 text-white px-4 py-3 rounded-2xl rounded-br-md shadow-lg animate-popIn">
+                <div class="whitespace-pre-wrap break-words text-[15px] font-medium">
+                  {{ msg.text }}
+                </div>
+
+                <div class="flex justify-end items-center gap-1 mt-2 text-[11px] text-white/60 font-semibold">
+                  {{ msg.timestamp|date:"h:i A" }}
+                  <span class="font-black">✓✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <!-- OTHER MSG -->
+          <div class="flex justify-start">
+            <div class="max-w-[70%]">
+              <div class="bg-white dark:bg-white/10 text-gray-900 dark:text-white px-4 py-3 rounded-2xl rounded-bl-md shadow-lg border border-black/5 dark:border-white/10 animate-popIn">
+                <div class="whitespace-pre-wrap break-words text-[15px] font-medium">
+                  {{ msg.text }}
+                </div>
+
+                <div class="flex justify-start items-center gap-1 mt-2 text-[11px] text-gray-500 dark:text-white/50 font-semibold">
+                  {{ msg.timestamp|date:"h:i A" }}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <div class="text-center py-20 text-gray-500 dark:text-white/60 font-bold">
+        No messages yet. Start the conversation ✨
+      </div>
+    {% endif %}
+  </div>
+
+
+  <!-- INPUT -->
+  <div class="mt-5 flex gap-3 bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-xl rounded-3xl p-4">
+
+    <input id="chat-message-input"
+           type="text"
+           placeholder="Write a message..."
+           class="flex-1 px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/10 dark:border-white/10 outline-none focus:ring-4 focus:ring-emerald-400/20 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-white/40 font-semibold">
+
+    <button id="chat-message-submit"
+            class="px-6 py-3 rounded-2xl font-black bg-gradient-to-br from-emerald-700 to-lime-400 text-white shadow-lg hover:opacity-95 active:scale-[0.98] transition">
+      Send
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- WebSocket Script -->
+<script>
+  const otherUsername = "{{ other_user.username }}";
+  const chatBox = document.getElementById("chat-box");
+  const input = document.getElementById("chat-message-input");
+  const submit = document.getElementById("chat-message-submit");
+
+  const wsScheme = window.location.protocol === "https:" ? "wss" : "ws";
+  const chatSocket = new WebSocket(
+    wsScheme + "://" + window.location.host + "/ws/chat/" + otherUsername + "/"
+  );
+
+  function scrollToBottom() {
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  scrollToBottom();
+
+  // Send message
+  function sendMessage() {
+    const message = input.value.trim();
+    if (!message) return;
+
+    chatSocket.send(JSON.stringify({
+      "message": message
+    }));
+
+    input.value = "";
+    input.focus();
+  }
+
+  submit.onclick = sendMessage;
+
+  input.addEventListener("keyup", function(e) {
+    if (e.key === "Enter") {
+      sendMessage();
+    }
+  });
+
+  // Receive message
+  chatSocket.onmessage = function(e) {
+    const data = JSON.parse(e.data);
+
+    const msg = data.message;
+    const sender = data.sender;
+    const time = data.time || "";
+
+    const wrapper = document.createElement("div");
+
+    if (sender === "{{ user.username }}") {
+      wrapper.innerHTML = `
+        <div class="flex justify-end">
+          <div class="max-w-[70%]">
+            <div class="bg-gray-900 text-white px-4 py-3 rounded-2xl rounded-br-md shadow-lg animate-popIn">
+              <div class="whitespace-pre-wrap break-words text-[15px] font-medium">${msg}</div>
+              <div class="flex justify-end items-center gap-1 mt-2 text-[11px] text-white/60 font-semibold">
+                ${time} <span class="font-black">✓✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      wrapper.innerHTML = `
+        <div class="flex justify-start">
+          <div class="max-w-[70%]">
+            <div class="bg-white dark:bg-white/10 text-gray-900 dark:text-white px-4 py-3 rounded-2xl rounded-bl-md shadow-lg border border-black/5 dark:border-white/10 animate-popIn">
+              <div class="whitespace-pre-wrap break-words text-[15px] font-medium">${msg}</div>
+              <div class="flex justify-start items-center gap-1 mt-2 text-[11px] text-gray-500 dark:text-white/50 font-semibold">
+                ${time}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    chatBox.appendChild(wrapper);
+    scrollToBottom();
+  };
+
+  chatSocket.onclose = function(e) {
+    console.error("Chat socket closed unexpectedly");
+  };
+
+</script>
+
+<style>
+  @keyframes popIn {
+    from { transform: scale(0.96); opacity: 0.2; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .animate-popIn {
+    animation: popIn 0.18s ease-out;
+  }
+</style>
+
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "social/base.html" %}
+{% block content %}
+
+<div class="min-h-[70vh] flex items-center justify-center px-4 py-10">
+  <div class="w-full max-w-md">
+
+    <div class="rounded-3xl border border-black/10 bg-white/70 backdrop-blur-xl shadow-2xl p-8">
+
+      <div class="text-center mb-8">
+        <h1 class="text-3xl font-black tracking-tight text-gray-900">
+          Create account
+        </h1>
+        <p class="mt-2 text-sm font-semibold text-gray-500">
+          Join <span class="font-black text-gray-900">Mellowpic</span> today ✨
+        </p>
+      </div>
+
+      <form method="POST" class="space-y-4">
+        {% csrf_token %}
+
+        <div>
+          <label class="block text-sm font-extrabold text-gray-800 mb-2">
+            Username
+          </label>
+          <input
+            type="text"
+            name="username"
+            required
+            class="w-full px-4 py-3 rounded-2xl border border-black/10 bg-white/80
+                   focus:outline-none focus:ring-4 focus:ring-lime-200 focus:border-lime-400
+                   font-semibold text-gray-900 placeholder:text-gray-400"
+            placeholder="Choose a username"
+          />
+        </div>
+
+        <div>
+          <label class="block text-sm font-extrabold text-gray-800 mb-2">
+            Password
+          </label>
+          <input
+            type="password"
+            name="password1"
+            required
+            class="w-full px-4 py-3 rounded-2xl border border-black/10 bg-white/80
+                   focus:outline-none focus:ring-4 focus:ring-lime-200 focus:border-lime-400
+                   font-semibold text-gray-900 placeholder:text-gray-400"
+            placeholder="Create a password"
+          />
+        </div>
+
+        <div>
+          <label class="block text-sm font-extrabold text-gray-800 mb-2">
+            Confirm Password
+          </label>
+          <input
+            type="password"
+            name="password2"
+            required
+            class="w-full px-4 py-3 rounded-2xl border border-black/10 bg-white/80
+                   focus:outline-none focus:ring-4 focus:ring-lime-200 focus:border-lime-400
+                   font-semibold text-gray-900 placeholder:text-gray-400"
+            placeholder="Confirm password"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-2xl font-black text-sm
+                 bg-gradient-to-br from-lime-300 to-emerald-700
+                 text-black shadow-xl hover:opacity-95 transition active:scale-[0.99]"
+        >
+          Sign Up
+        </button>
+      </form>
+
+      <div class="my-7 flex items-center gap-3">
+        <div class="h-[1px] flex-1 bg-black/10"></div>
+        <span class="text-xs font-black text-gray-400">OR</span>
+        <div class="h-[1px] flex-1 bg-black/10"></div>
+      </div>
+
+      <div class="text-center">
+        <p class="text-sm font-semibold text-gray-600">
+          Already have an account?
+        </p>
+        <a href="{% url 'login' %}"
+           class="inline-flex mt-3 px-5 py-2.5 rounded-full font-black text-sm
+                  bg-black text-white hover:opacity-90 transition">
+          Login
+        </a>
+      </div>
+
+    </div>
+
+    <p class="text-center mt-6 text-xs font-semibold text-gray-500">
+      By signing up, you agree to keep it classy 😄
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}
