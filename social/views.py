@@ -5,34 +5,69 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.core.paginator import Paginator
-
 from .models import Post, Like, Comment, Follow, Profile, Message
 from .forms import PostForm, ProfileForm
-
+from django.core.mail import send_mail
+from django.conf import settings
+from django.contrib.auth.models import User
 
 def signup_view(request):
     if request.method == "POST":
         username = request.POST.get("username")
-        password = request.POST.get("password")
-        confirm = request.POST.get("confirm")
+        email = request.POST.get("email")  # ✅ NEW
+        password1 = request.POST.get("password1")
+        password2 = request.POST.get("password2")
 
-        if password != confirm:
+        # 🔒 validations
+        if password1 != password2:
             messages.error(request, "Passwords do not match.")
             return redirect("signup")
 
         if User.objects.filter(username=username).exists():
-            messages.error(request, "Username already exists.")
+            messages.error(request, "Username already taken.")
             return redirect("signup")
 
-        user = User.objects.create_user(username=username, password=password)
+        if User.objects.filter(email=email).exists():
+            messages.error(request, "Email already registered.")
+            return redirect("signup")
 
-        Profile.objects.get_or_create(user=user)
+        # ✅ create user
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password1
+        )
 
+        # =========================
+        # ✉️ REAL EMAIL SEND
+        # =========================
+        try:
+            send_mail(
+                subject="Welcome to Mellowpic 🎉",
+                message=f"""
+Hi {user.username},
+
+Welcome to Mellowpic 🚀
+
+Your account has been created successfully.
+Start posting and connecting!
+
+— Team Mellowpic ❤️
+""",
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[email],
+                fail_silently=False,
+            )
+        except Exception as e:
+            print("Email error:", e)
+
+        # ✅ login
         login(request, user)
+        messages.success(request, "Account created successfully!")
+
         return redirect("feed")
 
     return render(request, "social/signup.html")
-
 
 def login_view(request):
     if request.method == "POST":
